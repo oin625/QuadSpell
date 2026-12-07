@@ -39,6 +39,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
     private let newDemandWindow = NewDemandWindowController()
     private let demandQuickOpenWindow = DemandQuickOpenWindowController()
     private let tryQuickOpenWindow = TryQuickOpenWindowController()
+    private let tryEarningsWindow = TryEarningsWindowController()
     private let mainFocusReturn = PanelFocusReturn()
     private var debugTriggerTimer: Timer?
 
@@ -211,6 +212,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         shortcutActions["dboard"] = { [weak self] in self?.toggleHome() }
         shortcutActions["quickopen"] = { [weak self] in self?.toggleQuickOpen() }
         shortcutActions["tryquickopen"] = { [weak self] in self?.toggleTryQuickOpen() }
+        shortcutActions["tryearnings"] = { [weak self] in self?.toggleTryEarnings() }
         shortcutActions["drawingnew"] = { MainActor.assumeIsolated { ExcalidrawWindowManager.shared.newDrawing() } }
         shortcutActions["awaylock"] = { _ = HealthDeskMonitor.shared.requestAwayLock() }
         HealthDeskMonitor.shared.start()
@@ -231,6 +233,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
             case "home": self?.toggleHome()
             case "quickopen": self?.toggleQuickOpen()
             case "tryquickopen": self?.toggleTryQuickOpen()
+            case "tryearnings": self?.toggleTryEarnings()
             case "settings":
                 self?.detachPanel()
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
@@ -280,6 +283,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         closeMainPopover(restoreFocus: false)
         demandQuickOpenWindow.close(restoreFocus: false)
         tryQuickOpenWindow.toggle()
+    }
+
+    func toggleTryEarnings() {
+        closeMainPopover(restoreFocus: false)
+        tryEarningsWindow.toggle()
     }
 
     func toggleQuickOpen() {

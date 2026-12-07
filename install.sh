@@ -36,6 +36,7 @@ cp "$BUILD_PATH" "$MACOS_DIR/$APP_NAME"
 cp "$SCRIPT_DIR/Resources/AppIcon.icns" "$RESOURCES_DIR/AppIcon.icns" 2>/dev/null || echo "⚠️  缺少 AppIcon.icns"
 # Offline, editable Excalidraw scenes; no exported map previews.
 cp -R "$SCRIPT_DIR/Resources/ExcalidrawEditor" "$RESOURCES_DIR/"
+cp -R "$SCRIPT_DIR/Resources/Renminbi" "$RESOURCES_DIR/"
 # 同步逻辑随应用打包，不再依赖可能过时的 ~/.local/bin 副本。
 
 # 给执行 AI 的 CLI 与 Skill 随应用更新；保留已有 dboard GUI 命令。

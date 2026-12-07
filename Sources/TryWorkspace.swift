@@ -73,8 +73,11 @@ struct TryWorkspaceView: View {
             } else {
                 VStack(spacing: 0) {
                     moduleHeader
-                    if module == .health { TryHealthView(store: .shared, monitor: .shared) }
-                    else { home }
+                    switch module {
+                    case .health: TryHealthView(store: .shared, monitor: .shared)
+                    case .earnings: TryEarningsView()
+                    case .digestion, .idea: home
+                    }
                 }
             }
             if let error = store.error {
@@ -105,7 +108,7 @@ struct TryWorkspaceView: View {
     private var moduleHeader: some View {
         HStack(alignment: .center) {
             HStack(spacing: 6) {
-                ForEach([TryWorkspaceModule.health, .digestion, .idea]) { item in
+                ForEach([TryWorkspaceModule.health, .digestion, .idea, .earnings]) { item in
                     Button {
                         withAnimation(.easeInOut(duration: 0.16)) { module = item; query = ""; finishedIdeasVisible = false }
                     } label: {
@@ -123,10 +126,10 @@ struct TryWorkspaceView: View {
                 Button { learningSearchVisible.toggle() } label: { Image(systemName: "magnifyingglass") }
                     .demandButtonStyle(TryControlStyle()).accessibilityLabel("搜索学习主题")
             }
-            if module != .health {
-            Button { capture() } label: {
-                Label(kind == .digestion ? "开启学习" : "记个想法", systemImage: "plus")
-            }.demandButtonStyle(WorkspaceActionStyle(prominent: true))
+            if let entryKind = module.entryKind {
+                Button { capture() } label: {
+                    Label(entryKind == .digestion ? "开启学习" : "记个想法", systemImage: "plus")
+                }.demandButtonStyle(WorkspaceActionStyle(prominent: true))
             }
             Menu {
                 if module == .idea {

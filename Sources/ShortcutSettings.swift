@@ -38,9 +38,9 @@ struct GlobalShortcut: Codable, Equatable {
 
 final class ShortcutPreferences: ObservableObject {
     static let shared = ShortcutPreferences()
-    static let order = ["dboard", "quickopen", "tryquickopen", "awaylock", "clipboard", "drawingnew"]
+    static let order = ["dboard", "quickopen", "tryquickopen", "awaylock", "clipboard", "drawingnew", "tryearnings"]
     static let names = ["dboard": "D板首页", "quickopen": "快速打开任务 / 排查", "tryquickopen": "快速打开次 Try", "awaylock": "离座锁屏", "clipboard": "剪切板历史",
-                        "drawingnew": "新建画布"]
+                        "drawingnew": "新建画布", "tryearnings": "快速查看收入"]
     static let defaultsBindings: [String: GlobalShortcut] = [
         "quickopen": GlobalShortcut(keyCode: UInt32(kVK_ANSI_P), modifiers: UInt32(cmdKey), keyLabel: "P"),
         "tryquickopen": GlobalShortcut(keyCode: UInt32(kVK_ANSI_0), modifiers: UInt32(cmdKey), keyLabel: "0"),
@@ -48,6 +48,7 @@ final class ShortcutPreferences: ObservableObject {
         "clipboard": GlobalShortcut(keyCode: UInt32(kVK_ANSI_V), modifiers: UInt32(optionKey), keyLabel: "V"),
         "awaylock": GlobalShortcut(keyCode: UInt32(kVK_ANSI_L), modifiers: UInt32(controlKey | optionKey), keyLabel: "L"),
         "drawingnew": GlobalShortcut(keyCode: UInt32(kVK_ANSI_M), modifiers: UInt32(controlKey), keyLabel: "M"),
+        "tryearnings": GlobalShortcut(keyCode: UInt32(kVK_ANSI_I), modifiers: UInt32(controlKey | shiftKey), keyLabel: "I"),
     ]
     @Published private(set) var overrides: [String: GlobalShortcut]
     @Published private(set) var disabled: Set<String>

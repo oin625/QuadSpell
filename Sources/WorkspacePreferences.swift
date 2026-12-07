@@ -2,7 +2,7 @@ import SwiftUI
 import AppKit
 
 enum SettingsPage: String, CaseIterable, Identifiable, Hashable {
-    case appearance, favorites, shortcuts, clipboard, usage
+    case appearance, favorites, shortcuts, clipboard, earnings, usage
     var id: String { rawValue }
     var title: String {
         switch self {
@@ -10,6 +10,7 @@ enum SettingsPage: String, CaseIterable, Identifiable, Hashable {
         case .favorites: return "常用入口"
         case .shortcuts: return "快捷键"
         case .clipboard: return "剪切板"
+        case .earnings: return "收入与工时"
         case .usage: return "使用记录"
         }
     }
@@ -19,6 +20,7 @@ enum SettingsPage: String, CaseIterable, Identifiable, Hashable {
         case .favorites: return "star"
         case .shortcuts: return "keyboard"
         case .clipboard: return "doc.on.clipboard"
+        case .earnings: return "yensign.circle"
         case .usage: return "chart.bar"
         }
     }
@@ -234,6 +236,8 @@ struct DBoardSettingsView: View {
             ShortcutSettingsView()
         case .clipboard:
             ClipboardPreferencesView()
+        case .earnings:
+            TryEarningsSettingsView()
         case .usage:
             UsageSummaryView()
         }

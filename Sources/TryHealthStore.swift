@@ -2,10 +2,24 @@ import Foundation
 import Combine
 
 enum TryWorkspaceModule: String, CaseIterable, Identifiable {
-    case digestion, idea, health
+    case digestion, idea, health, earnings
+
     var id: String { rawValue }
-    var title: String { switch self { case .digestion: return "学习"; case .idea: return "想法"; case .health: return "健康" } }
-    var entryKind: TryKind? { switch self { case .digestion: return .digestion; case .idea: return .idea; case .health: return nil } }
+    var title: String {
+        switch self {
+        case .digestion: return "学习"
+        case .idea: return "想法"
+        case .health: return "健康"
+        case .earnings: return "收入"
+        }
+    }
+    var entryKind: TryKind? {
+        switch self {
+        case .digestion: return .digestion
+        case .idea: return .idea
+        case .health, .earnings: return nil
+        }
+    }
 }
 
 struct HealthSettings: Codable, Equatable {
